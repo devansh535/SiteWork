@@ -1,0 +1,170 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&family=Exo+2:wght@400;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    /* Neon palette (reddish-orange theme) */
+    --neon-blue: 18 100% 56%;
+    --neon-cyan: 12 96% 54%;
+    --neon-green: 4 92% 56%;
+    --neon-magenta: 28 100% 60%;
+
+    /* Light theme base (kept for accessibility) */
+    --background: 0 0% 100%;
+    --foreground: 220 15% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 10%;
+
+    --primary: var(--neon-blue);
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 220 15% 10%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 220 10% 40%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 220 15% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: var(--neon-cyan);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: var(--neon-blue);
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: var(--neon-cyan);
+  }
+
+  .dark {
+    /* Deep space UI */
+    --background: 222 47% 4%; /* near-black blue */
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 6%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 6%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: var(--neon-cyan);
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 14.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 216 34% 17%;
+    --input: 217 32% 18%;
+    --ring: var(--neon-blue);
+
+    --sidebar-background: 222 47% 6%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: var(--neon-green);
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 220 25% 12%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 220 25% 14%;
+    --sidebar-ring: var(--neon-cyan);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-neon-cyan/20 selection:text-white;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    background-image: radial-gradient(1200px 600px at 20% -10%, hsla(var(--neon-cyan)/0.12), transparent),
+      radial-gradient(800px 400px at 110% 10%, hsla(var(--neon-blue)/0.12), transparent),
+      radial-gradient(600px 300px at -10% 100%, hsla(var(--neon-green)/0.08), transparent);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, .font-tech {
+    font-family: Orbitron, "Exo 2", Inter, ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 dark:bg-black/20 backdrop-blur-xl border border-white/10 dark:border-white/10 shadow-glow;
+  }
+  .glass-strong {
+    @apply bg-white/10 dark:bg-white/5 backdrop-blur-2xl border border-white/20 shadow-glow;
+  }
+  .glow-ring {
+    box-shadow: 0 0 0 1px hsla(var(--neon-cyan)/0.25), 0 0 30px hsla(var(--neon-blue)/0.25) inset;
+  }
+  .neon-text {
+    text-shadow: 0 0 6px hsla(var(--neon-cyan)/0.7), 0 0 20px hsla(var(--neon-blue)/0.5);
+  }
+  .btn-neon {
+    @apply relative inline-flex items-center justify-center rounded-lg px-4 py-2 font-semibold text-white transition;
+    background: linear-gradient(90deg, hsl(var(--neon-blue)), hsl(var(--neon-cyan)));
+    box-shadow: 0 0 20px hsla(var(--neon-cyan)/0.35);
+  }
+  .btn-neon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 1px solid hsla(var(--neon-cyan)/0.4);
+    filter: blur(1px);
+  }
+}
+
+@layer utilities {
+  .mask-gradient {
+    mask-image: linear-gradient(to bottom, black, transparent);
+  }
+  .gradient-grid {
+    background-image: linear-gradient(transparent, transparent 23px, hsla(var(--neon-blue)/0.08) 24px),
+      linear-gradient(90deg, transparent, transparent 23px, hsla(var(--neon-blue)/0.08) 24px);
+    background-size: 24px 24px;
+  }
+  .conic-meter {
+    background: conic-gradient(
+      hsl(var(--neon-green)) var(--value),
+      hsl(var(--neon-blue)) var(--value),
+      hsl(var(--neon-magenta)) var(--value)
+    );
+  }
+}
